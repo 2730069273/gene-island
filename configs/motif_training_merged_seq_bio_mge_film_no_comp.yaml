@@ -1,0 +1,48 @@
+data:
+  pos_fasta: /home/wangxing/wwl/zzzzzzzzisland/token/Benbow/training_dataset/merged_benbow_islandpick_allregions_pos.fasta
+  neg_fasta: /home/wangxing/wwl/zzzzzzzzisland/token/Benbow/training_dataset/merged_benbow_islandpick_allregions_neg.fasta
+  kmer_size: 4
+  window_bp: 4000
+  stride_bp: 1000
+  drop_last: true
+  strict_atcg: false
+  mge_window_tsv: /home/wangxing/wwl/gene-island/data/ann/window_mge_features.tsv
+  mge_default_zero: true
+  use_comp_feats: false
+
+model:
+  d_model: 256
+  nhead: 4
+  num_layers: 6
+  dim_feedforward: 512
+  dropout: 0.15
+  max_len: 5000
+  use_seq: true
+  use_bio_feats: true
+  use_mge_feats: true
+  use_mge_branch: true
+  use_mge_gating: true
+  mge_hidden_dim: 64
+  bio_fusion: film
+  use_bio_norm: true
+  bio_hidden_dim: 64
+  film_scale: 0.30
+
+training:
+  batch_size: 64
+  num_workers: 8
+  learning_rate: 0.0003
+  weight_decay: 0.0005
+  epochs: 200
+  train_ratio: 0.8
+  seed: 42
+  device: cuda
+  use_pos_weight: true
+  threshold: 0.5
+  best_by: pr_auc
+  early_stop_patience: 20
+  grad_clip: 1.0
+  use_amp: true
+  save_dir: /home/wangxing/wwl/results/unused_train_dir_training_merged
+  log_file: /home/wangxing/wwl/results/unused_training_merged.log
+  log_mode: w

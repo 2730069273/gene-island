@@ -1,0 +1,50 @@
+data:
+  pos_fasta: "/home/wangxing/wwl/island-test/data/raw/merged_benbow_islandpick_allregions_pos.fasta"
+  neg_fasta: "/home/wangxing/wwl/island-test/data/raw/merged_benbow_islandpick_allregions_neg.fasta"
+  kmer_size: 4
+  mge_window_tsv: "/home/wangxing/wwl/island/data/ann/window_mge_features.tsv"
+  mge_default_zero: true
+  window_bp: 4000
+  stride_bp: 1000
+  drop_last: true
+
+model:
+  d_model: 256
+  nhead: 4
+  num_layers: 6
+  dim_feedforward: 512
+  dropout: 0.15
+  max_len: 5000
+
+  use_seq: true
+  use_bio_feats: true
+  use_mge_feats: true
+
+  use_mge_branch: true
+  use_mge_gating: true
+
+  seq_pooling: "mean_max"   # mean / mean_max
+  bio_fusion: "film"       # concat / residual / film
+  use_bio_norm: true
+  use_mge_norm: true
+  bio_hidden_dim: 64
+  mge_hidden_dim: 64
+  film_scale: 0.30
+
+training:
+  batch_size: 64
+  learning_rate: 0.0001
+  device: "cuda"
+  save_dir: "checkpoints/seq_bio_film"
+  seed: 42
+  train_ratio: 0.7
+  weight_decay: 0.0005
+  epochs: 200
+  log_file: logs/seq_bio_film.log
+  best_by: pr_auc
+  threshold: 0.5
+  grad_clip: 1.0
+  use_pos_weight: true
+  use_amp: true
+  num_workers: 4
+  early_stop_patience: 20

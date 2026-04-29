@@ -1,0 +1,36 @@
+{
+  "created_on": "2026-04-10",
+  "database_name": "Combined Prokaryotes",
+  "output_meme": "/home/wangxing/wwl/island-test/data/motif_db/compiled/Combined_Prokaryotes.meme",
+  "total_motifs": 506,
+  "included_sources": [
+    {
+      "name": "PRODORIC",
+      "url": "https://www.prodoric.de/api/matrix",
+      "local_meme": "/home/wangxing/wwl/island-test/data/motif_db/compiled/PRODORIC_api.meme",
+      "motif_count": 354,
+      "status": "included"
+    },
+    {
+      "name": "CollecTF",
+      "urls": [
+        "https://www.collectf.org/browse/list_all_curations/",
+        "https://www.collectf.org/browse/release_history/"
+      ],
+      "local_meme": "/home/wangxing/wwl/island-test/data/motif_db/compiled/CollecTF.meme",
+      "local_metadata": "/home/wangxing/wwl/island-test/data/motif_db/compiled/CollecTF.metadata.json",
+      "motif_count": 152,
+      "status": "included",
+      "note": "Built from live site search/report export, not the 2015 flat-file release."
+    }
+  ],
+  "excluded_or_pending_sources": [
+    {
+      "name": "RegTransBase",
+      "historical_official_url": "http://regtransbase.lbl.gov",
+      "status": "not_included",
+      "observed_on": "2026-04-10",
+      "issue": "Official domain could not be resolved from current environment."
+    }
+  ]
+}
